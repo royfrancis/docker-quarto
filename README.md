@@ -4,6 +4,8 @@ A docker image with Conda (Micromamba), Quarto, R, Python and Jupyter installed.
 
 This repository contains Dockerfile for building this image. Intel and ARM versions are built using GitHub Actions and pushed to GitHub Container Registry.
 
+:warning: 3.6GB Size! TinyTex is skipped on ARM64 build.
+
 ## Usage
 
 Pull latest image:

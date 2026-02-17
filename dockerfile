@@ -38,7 +38,7 @@ RUN case "${TARGETARCH}" in \
   && wget -q -O /tmp/quarto.deb "https://github.com/quarto-dev/quarto-cli/releases/download/v${QUARTO_VERSION}/quarto-${QUARTO_VERSION}-linux-${QUARTO_ARCH}.deb" \
   && apt-get update \
   && apt-get install -y --no-install-recommends /tmp/quarto.deb \
-  && quarto install tinytex \
+  && if [ "${QUARTO_ARCH}" = "amd64" ]; then quarto install tinytex; else echo "Skipping tinytex (unsupported on ${QUARTO_ARCH})."; fi \
   && quarto install chromium \
   && rm -f /tmp/quarto.deb \
   && rm -rf /var/lib/apt/lists/*
